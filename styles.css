@@ -36,6 +36,12 @@
   --teal: #0c6e86;
   --line: #d5dde3;
   --white: #ffffff;
+  --chev-section: rgba(92, 107, 120, 0.52);
+  --chev-section-hover: rgba(92, 107, 120, 0.72);
+  --chev-nested: rgba(92, 107, 120, 0.32);
+  --chev-nested-hover: rgba(92, 107, 120, 0.5);
+  --icon-expand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cpolyline points='9 21 3 21 3 15'/%3E%3Cline x1='21' y1='3' x2='14' y2='10'/%3E%3Cline x1='3' y1='21' x2='10' y2='14'/%3E%3C/svg%3E");
+  --icon-collapse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 14 10 14 10 20'/%3E%3Cpolyline points='20 10 14 10 14 4'/%3E%3Cline x1='14' y1='10' x2='21' y2='3'/%3E%3Cline x1='3' y1='21' x2='10' y2='14'/%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -137,7 +143,16 @@ h2 { font-family: "Familjen Grotesk", sans-serif; font-size: 28px; font-weight: 
   min-height: 64px;
 }
 .section-btn span:first-child { flex: 1; }
-.section-btn .chev { color: var(--teal); font-size: 22px; flex: none; }
+.section-btn .chev {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  background-color: var(--chev-section);
+}
+
+.section-btn:hover .chev {
+  background-color: var(--chev-section-hover);
+}
 
 .section-body[hidden],
 .nest-body[hidden],
@@ -184,7 +199,27 @@ h2 { font-family: "Familjen Grotesk", sans-serif; font-size: 28px; font-weight: 
 }
 .role { font-weight: 650; }
 .org { color: #31404c; }
-.chev { color: var(--teal); font-size: 20px; }
+.chev {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background-color: var(--chev-nested);
+  -webkit-mask: var(--icon-expand) center / contain no-repeat;
+  mask: var(--icon-expand) center / contain no-repeat;
+  transition: background-color 0.15s ease;
+}
+
+.item-btn:hover .chev,
+.build-btn:hover .chev,
+.nest-btn:hover .chev {
+  background-color: var(--chev-nested-hover);
+}
+
+button[aria-expanded="true"] .chev {
+  -webkit-mask-image: var(--icon-collapse);
+  mask-image: var(--icon-collapse);
+}
 
 .detail {
   padding: 0 16px 16px 196px;

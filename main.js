@@ -1,7 +1,5 @@
 function setOpen(button, open) {
   button.setAttribute("aria-expanded", String(open));
-  const chev = button.querySelector(".chev");
-  if (chev) chev.textContent = open ? "–" : "+";
 }
 
 function toggleFromButton(button) {
