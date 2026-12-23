@@ -89,22 +89,6 @@ button {
   padding: 32px 32px 56px;
 }
 
-header {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 24px;
-  margin-bottom: 40px;
-}
-
-header nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  font-size: 14px;
-}
-header nav a { color: var(--ink); }
-
 .hero {
   display: grid;
   grid-template-columns: 1.4fr 0.6fr;
@@ -292,8 +276,6 @@ footer a { margin-right: 16px; }
 
 @media (max-width: 800px) {
   .wrap { padding: 24px 16px 40px; }
-  header { flex-direction: column; align-items: flex-start; }
-  header nav { gap: 16px; }
   .hero { grid-template-columns: 1fr; }
   h1 { font-size: 40px; }
   h2 { font-size: 24px; }

@@ -33,16 +33,6 @@ function openSection(id) {
   section.scrollIntoView({ block: "start" });
 }
 
-document.querySelectorAll('header nav a[href^="#"]').forEach((link) => {
-  link.addEventListener("click", (event) => {
-    const id = link.getAttribute("href").slice(1);
-    if (!document.getElementById(id)) return;
-    event.preventDefault();
-    openSection(id);
-    history.replaceState(null, "", `#${id}`);
-  });
-});
-
 if (location.hash) {
   openSection(location.hash.slice(1));
 }
