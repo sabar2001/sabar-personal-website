@@ -16,7 +16,7 @@ function toggleFromButton(button) {
   if (detail) detail.hidden = open;
 }
 
-document.querySelectorAll(".section-btn, .nest-btn, .item-btn, .build-btn, .skills-btn").forEach((button) => {
+document.querySelectorAll(".section-btn, .nest-btn, .item-btn, .build-btn").forEach((button) => {
   button.addEventListener("click", (event) => {
     event.stopPropagation();
     toggleFromButton(button);
