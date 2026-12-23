@@ -28,6 +28,12 @@
   font-weight: 400;
   font-display: swap;
 }
+@font-face {
+  font-family: "VT323";
+  src: url("fonts/VT323-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
   --bg: #f3f5f7;
@@ -49,6 +55,7 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .build-logo-poker { animation: none; }
 }
 
 html, body { background: var(--bg); color: var(--ink); }
@@ -186,7 +193,7 @@ h2 { font-family: "Familjen Grotesk", sans-serif; font-size: 28px; font-weight: 
 
 .item-btn {
   display: grid;
-  grid-template-columns: 180px 240px 1fr auto;
+  grid-template-columns: 180px 1fr auto;
   gap: 16px;
   padding: 16px;
   align-items: start;
@@ -198,7 +205,6 @@ h2 { font-family: "Familjen Grotesk", sans-serif; font-size: 28px; font-weight: 
   color: var(--muted);
 }
 .role { font-weight: 650; }
-.org { color: #31404c; }
 .chev {
   display: block;
   width: 14px;
@@ -230,16 +236,47 @@ button[aria-expanded="true"] .chev {
 
 .build-btn {
   display: grid;
-  grid-template-columns: 240px 1fr auto;
+  grid-template-columns: minmax(240px, max-content) 1fr auto;
   gap: 16px;
   padding: 16px;
   align-items: center;
   min-height: 56px;
 }
 .build-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: "IBM Plex Serif", serif;
   font-size: 22px;
   font-weight: 600;
+}
+.build-logo {
+  display: none;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  object-fit: contain;
+}
+.build-btn[aria-expanded="true"] .build-logo { display: block; }
+.build-logo-app { border-radius: 6px; }
+.build-logo-poker {
+  display: none;
+  width: auto;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  color: #22c55e;
+  font-family: "VT323", monospace;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  animation: poker-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.build-btn[aria-expanded="true"] .build-logo-poker { display: inline-flex; }
+@keyframes poker-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 .build .detail { padding: 0 16px 16px; }
 .links { display: flex; gap: 16px; margin-top: 8px; align-items: center; }
@@ -321,7 +358,6 @@ footer a { margin-right: 16px; }
   }
   .item-btn .dates,
   .item-btn .role,
-  .item-btn .org,
   .build-btn .build-name,
   .build-btn span:nth-child(2) {
     grid-column: 1;
@@ -329,7 +365,7 @@ footer a { margin-right: 16px; }
   .item-btn .chev,
   .build-btn .chev {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 2;
     align-self: center;
   }
   .detail { padding-left: 16px; }
